@@ -1,0 +1,33 @@
+{
+  "version": "0.2.125",
+  "description": "The Hugging Bay desktop app for Windows",
+  "homepage": "https://huggingbay.xyz/desktop",
+  "license": "Proprietary",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/barneywohl/tug/releases/download/v0.2.125/The.Hugging.Bay_0.2.125_x64-setup.exe",
+      "hash": "47888598fcf3cac0feb9ac38de6d4b1abaf054156507b74f0ce99c840b8e4c70"
+    }
+  },
+  "installer": {
+    "args": [
+      "/S",
+      "/D=$dir"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$uninstaller = Start-Process -FilePath (Join-Path $dir 'uninstall.exe') -ArgumentList ('/S _?=' + $dir) -Wait -PassThru",
+      "if ($uninstaller.ExitCode -ne 0) { throw \"Tug uninstall failed with exit code $($uninstaller.ExitCode).\" }"
+    ]
+  },
+  "shortcuts": [
+    [
+      "hugging-bay-desktop.exe",
+      "The Hugging Bay"
+    ]
+  ],
+  "suggest": {
+    "hbay": "Install the hbay CLI separately"
+  }
+}
